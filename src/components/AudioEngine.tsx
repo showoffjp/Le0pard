@@ -3,6 +3,7 @@ import { useAudio, RESUME_KEY } from '../store/useAudio'
 import { dystopia, trackAudioUrl } from '../data/music'
 import { site } from '../data/site'
 import { attachMediaElement } from '../lib/audioReactor'
+import { asset } from '../lib/asset'
 
 /** Stop a detached prefetch element from buffering and release it — dropping the
  *  reference alone lets the in-flight download run on until GC. */
@@ -48,9 +49,9 @@ function updateMediaSession(trackIndex: number, playing: boolean) {
       artist: site.artist,
       album: dystopia.title,
       artwork: [
-        { src: '/img/dystopia-cover-350.jpg', sizes: '350x350', type: 'image/jpeg' },
-        { src: '/img/dystopia-cover-700.jpg', sizes: '700x700', type: 'image/jpeg' },
-        { src: '/img/dystopia-cover.jpg', sizes: '1200x1198', type: 'image/jpeg' },
+        { src: asset('/img/dystopia-cover-350.jpg'), sizes: '350x350', type: 'image/jpeg' },
+        { src: asset('/img/dystopia-cover-700.jpg'), sizes: '700x700', type: 'image/jpeg' },
+        { src: asset('/img/dystopia-cover.jpg'), sizes: '1200x1198', type: 'image/jpeg' },
       ],
     })
     ms.playbackState = playing ? 'playing' : 'paused'

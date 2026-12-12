@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { dystopia } from '../data/music'
 import { site } from '../data/site'
+import { siteRoot } from '../lib/asset'
 
 /** "5:14" → ISO-8601 "PT5M14S" for schema.org durations. */
 function isoDuration(d: string): string {
@@ -16,7 +17,7 @@ function isoDuration(d: string): string {
  */
 export function StructuredData() {
   useEffect(() => {
-    const origin = window.location.origin
+    const origin = siteRoot()
     const artist = {
       '@type': 'MusicGroup',
       '@id': `${origin}/#artist`,
@@ -38,7 +39,7 @@ export function StructuredData() {
           byArtist: { '@id': `${origin}/#artist` },
           numTracks: dystopia.tracks.length,
           datePublished: '2026-04-20',
-          image: `${origin}${dystopia.cover}`,
+          image: `${window.location.origin}${dystopia.cover}`,
           genre: site.genres as unknown as string[],
           url: dystopia.bandcampUrl,
           description: dystopia.blurb,
