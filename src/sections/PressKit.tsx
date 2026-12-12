@@ -4,11 +4,12 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { TechFrame } from '../components/ui/TechFrame'
 import { NeonButton } from '../components/ui/NeonButton'
 import { Reveal } from '../components/ui/Reveal'
+import { asset } from '../lib/asset'
 
 const ASSETS = [
-  { label: 'Album Art — 1200px', href: '/img/dystopia-cover.jpg' },
-  { label: 'Album Art — 700px', href: '/img/dystopia-cover-700.jpg' },
-  { label: 'Album Art — 350px', href: '/img/dystopia-cover-350.jpg' },
+  { label: 'Album Art — 1200px', href: asset('/img/dystopia-cover.jpg') },
+  { label: 'Album Art — 700px', href: asset('/img/dystopia-cover-700.jpg') },
+  { label: 'Album Art — 350px', href: asset('/img/dystopia-cover-350.jpg') },
 ]
 
 /** Electronic Press Kit — bio, fast facts, downloadable assets, press contact. */

@@ -3,5 +3,22 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "installCommand": "npm install",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/work/leopard/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/work/leopard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/leopard/:path*",
+      "destination": "/:path*"
+    }
+  ]
 }

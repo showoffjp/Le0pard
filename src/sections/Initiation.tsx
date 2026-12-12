@@ -6,6 +6,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { TechFrame } from '../components/ui/TechFrame'
 import { NeonButton } from '../components/ui/NeonButton'
 import { Reveal } from '../components/ui/Reveal'
+import { siteRoot } from '../lib/asset'
 
 const STORE_KEY = 'leopardo-citizen-handle'
 
@@ -73,7 +74,7 @@ export function Initiation() {
     if (!canvas || !citizen) return
     const text = `I'm a ${citizen.rank} of the ${citizen.faction.name} in DYSTØPIA. Find your faction →`
     // The link carries the sharer's handle so arrivals get a personalized summons.
-    const url = `${window.location.origin}/?via=${encodeURIComponent(citizen.handle)}`
+    const url = `${siteRoot()}/?via=${encodeURIComponent(citizen.handle)}`
     const file = await new Promise<File | null>((res) =>
       canvas.toBlob(
         (b) => res(b ? new File([b], 'dystopia-citizen.png', { type: 'image/png' }) : null),

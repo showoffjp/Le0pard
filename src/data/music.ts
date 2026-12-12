@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 export type Track = {
   n: number
   title: string
@@ -47,8 +49,8 @@ export const dystopia: Album = {
   era: 'dystopia',
   year: 2026,
   date: 'April 20, 2026',
-  cover: '/img/dystopia-cover.jpg',
-  coverSmall: '/img/dystopia-cover-700.jpg',
+  cover: asset('/img/dystopia-cover.jpg'),
+  coverSmall: asset('/img/dystopia-cover-700.jpg'),
   bandcampUrl: 'https://leopardomusic.bandcamp.com/album/dyst-pia',
   bandcampEmbedId: '2599802161',
   blurb:
@@ -62,8 +64,8 @@ export const warsong: Album = {
   era: 'war',
   year: 2026,
   date: 'February 2026',
-  cover: '/img/dystopia-cover-350.jpg',
-  coverSmall: '/img/dystopia-cover-350.jpg',
+  cover: asset('/img/dystopia-cover-350.jpg'),
+  coverSmall: asset('/img/dystopia-cover-350.jpg'),
   bandcampUrl: 'https://leopardomusic.bandcamp.com/',
   blurb: 'The opening salvo — orchestral trap forged for the front line.',
   tracks: [],
@@ -83,5 +85,5 @@ export function albumRuntime(album: Album): { minutes: number; label: string } {
 
 /** Self-hosted audio path for a track (in /public/audio, numbered by order). */
 export function trackAudioUrl(track: Track): string {
-  return `/audio/${String(track.n).padStart(2, '0')}.mp3`
+  return asset(`/audio/${String(track.n).padStart(2, '0')}.mp3`)
 }
