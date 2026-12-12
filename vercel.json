@@ -17,8 +17,12 @@
       "destination": "/index.html"
     },
     {
-      "source": "/work/leopard/:path*",
-      "destination": "/:path*"
+      "source": "/work/leopard/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/leopard/:path+",
+      "destination": "/:path+"
     }
   ]
 }
